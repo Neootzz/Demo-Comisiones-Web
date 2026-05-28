@@ -1,0 +1,410 @@
+:root {
+    --bg-base: #0b0c10;
+    --card-bg: rgba(20, 22, 31, 0.7);
+    --text-white: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent: #ff79c6; /* Rosa pastel artístico */
+    --accent-blue: #8be9fd; /* Cyan suave */
+    --border: rgba(255, 255, 255, 0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-white);
+    font-family: system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+}
+
+/* FONDO ARTÍSTICO */
+.art-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.paint-spot {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: 0.15;
+}
+
+.spot-1 {
+    width: 600px;
+    height: 600px;
+    background: var(--accent);
+    top: -10%;
+    right: -10%;
+}
+
+.spot-2 {
+    width: 500px;
+    height: 500px;
+    background: var(--accent-blue);
+    bottom: 10%;
+    left: -10%;
+}
+
+/* NAV BAR FLOATING */
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 600px;
+    background: rgba(11, 12, 16, 0.6);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 12px 24px;
+    border-radius: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.nav-logo {
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+.nav-logo span { color: var(--accent); }
+
+.nav-links {
+    display: flex;
+    gap: 16px;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--text-white); }
+
+/* LAYOUT GENERAL */
+.main-layout {
+    max-width: 1000px;
+    margin: 120px auto 60px;
+    padding: 0 20px;
+}
+
+/* HERO ARTISTA */
+.hero-section {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.profile-frame {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-blue));
+    box-shadow: 0 10px 25px rgba(255, 121, 198, 0.2);
+}
+
+.profile-pic {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: var(--bg-base);
+    border: 3px solid var(--bg-base);
+}
+
+.artist-name {
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+}
+
+.artist-tagline {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 8px;
+    font-weight: 300;
+}
+
+/* BADGE COMISIONES ABIERTAS / CERRADAS */
+.commission-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.commission-status.open {
+    background: rgba(80, 250, 123, 0.1);
+    color: #50fa7b;
+    border: 1px solid rgba(80, 250, 123, 0.2);
+}
+
+.commission-status.closed {
+    background: rgba(255, 85, 85, 0.1);
+    color: #ff5555;
+    border: 1px solid rgba(255, 85, 85, 0.2);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: currentColor;
+    border-radius: 50%;
+    animation: blink 1.5s infinite alternate;
+}
+
+/* SECCIONES */
+.content-section {
+    margin-bottom: 80px;
+}
+
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+}
+
+/* GALERÍA GRID */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 320px;
+    background-color: #14161f;
+    border: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+.item-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(11,12,16,0.9) 10%, transparent 60%);
+    opacity: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover class .item-overlay,
+.gallery-item:hover .item-overlay {
+    opacity: 1;
+}
+
+.item-overlay span {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* TARJETAS DE COMISIONES (PRECIOS) */
+.price-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.price-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.price-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Tarjeta destacada */
+.price-card.featured {
+    border-color: rgba(255, 121, 198, 0.4);
+    background: rgba(30, 25, 42, 0.6);
+    box-shadow: 0 10px 30px rgba(255, 121, 198, 0.05);
+}
+
+.card-badge {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: var(--accent);
+    color: #000;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+
+.card-tier {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.card-price {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--accent-blue);
+    margin-bottom: 16px;
+}
+
+.card-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 24px;
+    font-weight: 300;
+}
+
+.card-features {
+    list-style: none;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card-features li {
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e2e8f0;
+}
+
+.card-features li i {
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+/* SECCIÓN DE REGLAS Y CONTACTO */
+.contact-box {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 30px;
+}
+
+@media (min-width: 768px) {
+    .contact-box { grid-template-columns: 1fr 1fr; }
+}
+
+.rules-block h3, .cta-block h3 {
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+.rules-block ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rules-block li {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    position: relative;
+    padding-left: 14px;
+}
+
+.rules-block li::before {
+    content: '•';
+    position: absolute;
+    left: 0; color: var(--accent);
+}
+
+.cta-block p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.btn-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--text-white);
+    color: var(--bg-base);
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: opacity 0.2s;
+}
+
+.btn-contact:hover { opacity: 0.9; }
+
+/* FOOTER */
+.art-footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* ANIMACIONES */
+@keyframes blink {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}

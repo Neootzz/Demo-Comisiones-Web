@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artist Portfolio & Commissions</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <div class="art-bg">
+        <div class="paint-spot spot-1"></div>
+        <div class="paint-spot spot-2"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-logo">Alex<span>Art</span></div>
+        <div class="nav-links">
+            <a href="#galeria"><i data-lucide="palette"></i> Galería</a>
+            <a href="#comisiones"><i data-lucide="shopping-bag"></i> Comisiones</a>
+            <a href="#contacto"><i data-lucide="mail"></i> Contacto</a>
+        </div>
+    </nav>
+
+    <main class="main-layout">
+        
+        <header class="hero-section">
+            <div class="profile-frame">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80" alt="Artista" class="profile-pic">
+            </div>
+            <h1 class="artist-name">Alex Silva</h1>
+            <p class="artist-tagline">Ilustradora Freelance • Diseñadora de Personajes • Amante del Anime & Sci-Fi</p>
+            
+            <div class="commission-status open">
+                <span class="status-dot"></span> Comisiones Abiertas
+            </div>
+        </header>
+
+        <section id="galeria" class="content-section">
+            <h2 class="section-title"><i data-lucide="image"></i> Portafolio Reciente</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600&auto=format&fit=crop&q=80" alt="Obra 1">
+                    <div class="item-overlay"><span>Ilustración Fantasía</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80" alt="Obra 2">
+                    <div class="item-overlay"><span>Cyberpunk Concept</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=600&auto=format&fit=crop&q=80" alt="Obra 3">
+                    <div class="item-overlay"><span>Retrato Óleo Digital</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="comisiones" class="content-section">
+            <h2 class="section-title"><i data-lucide="layers"></i> Guía de Precios & Servicios</h2>
+            <div class="price-grid">
+                
+                <div class="price-card">
+                    <div class="card-badge">Popular</div>
+                    <h3 class="card-tier">Icono / Headshot</h3>
+                    <div class="card-price">$25 USD</div>
+                    <p class="card-desc">Ilustración detallada desde los hombros hacia arriba. Ideal para fotos de perfil o avatares de Discord.</p>
+                    <ul class="card-features">
+                        <li><i data-lucide="check"></i> Fondo plano o simple</li>
+                        <li><i data-lucide="check"></i> Alta resolución (3000x3000px)</li>
+                        <li><i data-lucide="check"></i> Uso personal comercial limitado</li>
+                    </ul>
+                </div>
+
+                <div class="price-card featured">
+                    <h3 class="card-tier">Medio Cuerpo / Half-Body</h3>
+                    <div class="card-price">$45 USD</div>
+                    <p class="card-desc">Dibujo desde la cintura hacia arriba. Perfecto para mostrar el diseño de ropa y expresiones de tus personajes.</p>
+                    <ul class="card-features">
+                        <li><i data-lucide="check"></i> Sombreado completo premium</li>
+                        <li><i data-lucide="check"></i> Entrega en formato PNG transparente</li>
+                        <li><i data-lucide="check"></i> Incluye 2 revisiones de boceto</li>
+                    </ul>
+                </div>
+
+                <div class="price-card">
+                    <h3 class="card-tier">Cuerpo Completo / Full-Body</h3>
+                    <div class="card-price">$75 USD</div>
+                    <p class="card-desc">Tu personaje de pies a cabeza con máximo nivel de detalle, poses dinámicas y efectos de luces.</p>
+                    <ul class="card-features">
+                        <li><i data-lucide="check"></i> Renderizado e iluminación cinematográfica</li>
+                        <li><i data-lucide="check"></i> Archivo PSD original incluido</li>
+                        <li><i data-lucide="check"></i> Revisiones ilimitadas en fase de boceto</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="contacto" class="content-section contact-box">
+            <div class="rules-block">
+                <h3><i data-lucide="shield-alert"></i> Reglas del Servicio (TOS)</h3>
+                <ul>
+                    <li>DIBUJO: OC's, Fanart, Anime, Armaduras ligeras.</li>
+                    <li>NO DIBUJO: Realismo extremo, Contenido ofensivo o gore pesado.</li>
+                    <li>El pago se realiza 50% por adelantado vía PayPal.</li>
+                </ul>
+            </div>
+            <div class="cta-block">
+                <h3>¿Quieres pedir un dibujo?</h3>
+                <p>Envíame un mensaje directo por mis redes o escríbeme a mi correo con las referencias de tu personaje.</p>
+                <a href="mailto:tu-correo@gmail.com" class="btn-contact"><i data-lucide="send"></i> Enviar Mensaje</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="art-footer">
+        <p>© 2026 Alex Silva Art • Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
